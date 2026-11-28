@@ -44,7 +44,7 @@ It then prints the commands to ask Claude Code the same questions, with your abs
 ```sh
 # Docker image (the server is read-only and has no network)
 claude mcp add --transport stdio baqueano-lineage -- docker run -i --rm --network none -v "$PWD/demo/.run:/demo:ro" baqueano-mcp:demo --store /demo/.lineage
-# or the native binary (cargo install --path crates/baqueano-mcp)
+# or the native binary (cargo install baqueano-mcp)
 claude mcp add --transport stdio baqueano-lineage -- baqueano-mcp --store "$PWD/demo/.run/.lineage" --path-map /demo="$PWD/demo/.run"
 ```
 
@@ -56,7 +56,7 @@ Timings on a 12-thread Linux desktop: about 3 minutes on the first run, which bu
 
 **Pre-alpha.** APIs, formats and module contracts will change. This is research software: it makes no clinical claims and must not be used for diagnosis.
 
-Implemented on `main` (not yet released):
+Released as [`0.1.0`](https://github.com/pingedbrain/baqueano/releases/tag/v0.1.0) on crates.io and GHCR:
 
 - Lineage fixtures for Nextflow 25.04.8 through 26.10.7, including agent runs.
 - `baqueano-lineage`: a tolerant parser, a store on local disk and object storage, `find`, `view`, `provenance`, `check` and semantic and raw `diff`, with contract tests against the `nextflow lineage` CLI and S3 tests on MiniStack.
@@ -64,7 +64,15 @@ Implemented on `main` (not yet released):
 - `baqueano-mcp`: a read-only MCP server over stdio with `list_runs`, `view`, `find`, `diff`, `check` and `provenance`, with a Docker image.
 - The local demo above, run on every PR in CI.
 
-Next up is the release pipeline: crates on crates.io and images on GHCR.
+Install:
+
+```sh
+cargo install baqueano-mcp baqueano-replay
+docker pull ghcr.io/pingedbrain/baqueano-mcp:0.1.0
+docker pull ghcr.io/pingedbrain/baqueano-replay:0.1.0
+```
+
+Next up is v0.2: the first agent modules, with evals.
 
 ## Roadmap
 
