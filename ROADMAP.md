@@ -4,7 +4,7 @@ baqueano is built in milestones. Each one has a goal, a list of deliverables, an
 
 The architecture behind this plan is in [docs/architecture.md](docs/architecture.md).
 
-**Status markers:** checked items are merged on `main` (not yet released), **in progress** means partly implemented, and unmarked items are planned.
+**Status markers:** checked items are done (v0.1 is released as `0.1.0`), **in progress** means partly implemented, and unmarked items are planned.
 
 ## Tracks
 
@@ -32,7 +32,7 @@ Deliverables:
 - [x] `baqueano-replay`: `record`, `replay` and `passthrough` modes; OpenAI chat completions (JSON, structured output, tool calls); SSE for the Responses and Messages APIs; normalized request keys; JSONL cassettes without credentials; a distroless image; an offline end-to-end test with Nextflow's `agent` primitive.
 - [x] `baqueano-mcp`: a read-only MCP server over stdio with `list_runs`, `view`, `find`, `diff`, `check` and `provenance`, and a configurable cap on response size.
 - [x] Local demo with Docker: an MCP client asks what changed between two pipeline runs.
-- [ ] Release pipeline: crates on crates.io at `0.1.0`, images on GHCR. **In progress:** the tag workflow is on `main`; `0.1.0` is not published yet.
+- [x] Release pipeline: crates on crates.io at `0.1.0`, images on GHCR.
 
 **Done when:**
 

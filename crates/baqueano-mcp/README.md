@@ -13,8 +13,8 @@ local, `s3://`, `gs://` and `az://` stores without a JVM.
 ## Install
 
 ```sh
-cargo install --path crates/baqueano-mcp           # from a checkout
-docker build -f crates/baqueano-mcp/Dockerfile -t baqueano-mcp:local .   # or as an image
+cargo install baqueano-mcp
+docker pull ghcr.io/pingedbrain/baqueano-mcp:0.1.0   # or as an image
 ```
 
 The image is static, runs as a non-root user (65532) and has no shell.
