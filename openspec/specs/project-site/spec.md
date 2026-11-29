@@ -39,7 +39,7 @@ Public copy MUST state only what README.md and ROADMAP.md support. These six cor
 |----------------|--------------------|
 | `docker run ghcr.io/[ORG]/baqueano-demo` | `git clone … && demo/run.sh` |
 | sarek terminal example | real demo diff (`params.greeting`) |
-| `nf-evals`, modules "In progress" | planned for v0.2; scores `pending` |
+| `baqueano-evals`, modules "In progress" | planned for v0.2; scores `pending` |
 | leaderboard "v0.1", explorer "v0.2" | leaderboard v0.3, explorer v0.6 |
 | compute / Bedrock / NIST as current | roadmap items v0.4 and v0.5 |
 | location in footer | removed |

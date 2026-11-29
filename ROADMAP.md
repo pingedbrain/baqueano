@@ -14,7 +14,7 @@ Work is grouped into tracks that run across milestones.
 | --- | --- | --- |
 | Lineage & tooling | `baqueano-lineage`, `baqueano-mcp`, `baqueano-replay`, fixtures | v0.1, v0.6 |
 | Agent runtime & modules | Module contract, A2A runtime images, agent modules | v0.2, v0.5, v0.6 |
-| Evals & benchmark | `nf-evals`, graders, labelled cases, NF-AgentBench | v0.2, v0.3 |
+| Evals & benchmark | `baqueano-evals`, graders, labelled cases, baqueano-bench | v0.2, v0.3 |
 | Infrastructure | Compute contract and OpenTofu modules, AWS first | v0.4, v0.6 |
 | Security & compliance profiles | Hardened profiles, policy scanning, evidence packs | v0.5 |
 | Site & docs | README demo, docs site, leaderboard, lineage explorer | v0.1, v0.2, v0.3, v0.6 |
@@ -58,8 +58,8 @@ Deliverables:
 - [ ] `QC_REVIEW`: reviews MultiQC output against a labelled case set of at least 30 cases.
 - [ ] Interop example: the same module served by a Strands Agents image.
 - [ ] Provenance link: module output carries the A2A `taskId`, the `contextId` and the cassette ID, and `baqueano-mcp provenance` resolves them.
-- [ ] `nf-evals`: the `Grader` trait, JSONL cases, N repetitions, a pass threshold and a spend cap. Its A2A target sends messages built from fixtures and scores the returned artifact with deterministic graders and an LLM judge.
-- [ ] `nf-otel`: OpenTelemetry export with the GenAI semantic conventions to any OTLP backend. Off by default.
+- [ ] `baqueano-evals`: the `Grader` trait, JSONL cases, N repetitions, a pass threshold and a spend cap. Its A2A target sends messages built from fixtures and scores the returned artifact with deterministic graders and an LLM judge.
+- [ ] `baqueano-otel`: OpenTelemetry export with the GenAI semantic conventions to any OTLP backend. Off by default.
 - [ ] Docs site (Astro + Starlight): landing page, getting started, architecture, module catalog. **in progress** (landing and docs are live; module catalog pending)
 
 **Done when:**
@@ -74,13 +74,13 @@ Deliverables:
 
 ## v0.3: Benchmark
 
-**Goal:** publish NF-AgentBench, a reproducible benchmark of agents on real pipeline tasks.
+**Goal:** publish baqueano-bench, a reproducible benchmark of agents on real pipeline tasks.
 
 Deliverables:
 
 - [ ] Public case format: inputs, labels, data license, provenance and a contribution guide.
 - [ ] At least 100 labelled cases across QC review, methods writing and failed-run diagnosis.
-- [ ] A benchmark runner on `nf-evals` that runs a model × case matrix and reports cost per case and variance across repeats.
+- [ ] A benchmark runner on `baqueano-evals` that runs a model × case matrix and reports cost per case and variance across repeats.
 - [ ] A leaderboard covering proprietary and open-weight models, published on the site.
 
 **Done when:**
@@ -154,7 +154,7 @@ These are the places where new pieces plug in without touching the core. Each on
 | --- | --- | --- |
 | Compute target | OpenTofu module with outputs `queue`, `work_dir`, `nextflow_config`, `head_job` (optional); shared contract test | GCP Batch, Azure Batch, Kubernetes |
 | Lineage backend | `LineageStore` Rust trait (`list_runs`, `get`, `find`) | a platform API, a database-backed store |
-| Grader | `Grader` Rust trait in `nf-evals` | deterministic check, LLM judge, human label |
+| Grader | `Grader` Rust trait in `baqueano-evals` | deterministic check, LLM judge, human label |
 | Telemetry exporter | OpenTelemetry spans with the GenAI semantic conventions | any OTLP backend, Langfuse, Jaeger |
 | Agent runtime | A2A server that honours the module's input and output JSON Schemas, reads `OPENAI_BASE_URL` and uses MCP for tools | Rig (reference), Strands Agents, LangGraph, Google ADK |
 | Agent module | nf-core layout, `meta.yml`, input and output JSON Schemas, evals with a threshold | `FUSION_REVIEW`, `CNV_SUMMARY` |
