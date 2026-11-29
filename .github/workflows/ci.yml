@@ -50,6 +50,11 @@ jobs:
       # Release metadata and packaging (nothing is published).
       - run: python3 -I -m unittest discover -s scripts/release -p 'test_*.py'
       - run: scripts/release/check.sh
+      # Module contract (offline): the checker's own unit tests, then the example and any baqueano modules.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-jsonschema python3-yaml
+      - run: python3 -I -m unittest discover -s scripts/modules -p 'test_*.py'
+      - shell: bash
+        run: shopt -s nullglob; python3 -I scripts/modules/check.py contracts/module/v1alpha1/example modules/baqueano/*/
       - run: cargo package --workspace --locked
       - run: shellcheck demo/run.sh scripts/release/check.sh
 

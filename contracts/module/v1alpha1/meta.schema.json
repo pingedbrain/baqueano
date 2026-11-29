@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/pingedbrain/baqueano/main/contracts/module/v1alpha1/meta.schema.json",
+  "title": "baqueano module meta.yml (v1alpha1)",
+  "description": "Subset of the nf-core modules meta.yml keys. Unknown top-level keys are allowed.",
+  "type": "object",
+  "required": ["name", "description", "keywords", "authors", "output", "tools"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "keywords": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"type": "string", "not": {"const": "example"}}
+    },
+    "authors": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "output": {"type": "array"},
+    "tools": {"type": "array"}
+  }
+}

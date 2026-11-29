@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/pingedbrain/baqueano/main/contracts/module/v1alpha1/io.schema.json",
+  "title": "baqueano module I/O schema (v1alpha1)",
+  "description": "Constrains a module's input.schema.json and output.schema.json.",
+  "type": "object",
+  "required": ["$schema", "$id", "type"],
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "$id": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:.*v1alpha1"},
+    "type": {"const": "object"}
+  }
+}

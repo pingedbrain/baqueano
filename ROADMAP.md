@@ -51,7 +51,7 @@ Deliverables:
 
 Deliverables:
 
-- [ ] Module contract: `meta.yml` plus JSON Schemas for input and output; the A2A image contract (serve on `127.0.0.1:${A2A_PORT}`, declare one skill with a JSON data part in and a JSON artifact out, read `OPENAI_BASE_URL`, spawn `baqueano-mcp` over stdio); `params.agent_url` to call a remote A2A agent instead.
+- [x] Module contract: `meta.yml` plus JSON Schemas for input and output; the A2A image contract (serve on `127.0.0.1:${A2A_PORT}`, declare one skill with a JSON data part in and a JSON artifact out, read `OPENAI_BASE_URL`, spawn `baqueano-mcp` over stdio); `params.agent_url` to call a remote A2A agent instead.
 - [ ] `baqueano-runtime`: the reference runtime image, built on Rig with `rig-rmcp` for MCP tools and `rig-a2a` for serving. It serves A2A v1.0 at the root and v0.3 at `/v03`.
 - [ ] A small A2A client for module scripts that negotiates v1.0 or v0.3 from the agent card.
 - [ ] `RUN_METHODS`: writes a methods section from lineage, with a deterministic check that every cited tool and version exists in the run.
