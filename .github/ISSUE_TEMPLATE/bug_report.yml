@@ -14,7 +14,7 @@ body:
         - baqueano-lineage
         - baqueano-mcp
         - baqueano-replay
-        - nf-evals
+        - baqueano-evals
         - Agent module
         - Infrastructure (OpenTofu)
         - Site / docs

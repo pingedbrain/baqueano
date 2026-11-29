@@ -17,7 +17,7 @@ baqueano provides the contracts and tools for this in Nextflow, compatible with 
    - `baqueano-lineage` reads Nextflow's data lineage store from local disk or object storage. It provides `find`, `check`, a semantic `diff` and `provenance`.
    - `baqueano-mcp` exposes those operations to any agent as read-only MCP tools.
    - `baqueano-replay` records and replays model traffic.
-   - `nf-evals` scores agents against labelled cases.
+   - `baqueano-evals` scores agents against labelled cases.
 2. **Agent modules (Nextflow).** Each module, such as `RUN_METHODS` or `QC_REVIEW`, is an nf-core-compatible `process` that runs an agent and writes typed JSON plus optional files. Each one ships with JSON Schemas and evals.
 3. **Infrastructure (OpenTofu).** A compute contract that every cloud target implements, hardened profiles and evidence packs. AWS is the first target.
 
@@ -37,7 +37,7 @@ flowchart LR
   M --> S[("lineage store<br/>local, S3, GCS, Azure")]
   R -- "OpenAI-compatible HTTP<br/>OPENAI_BASE_URL" --> P["baqueano-replay"]
   P -. "record mode only" .-> U["model provider"]
-  E["nf-evals"] -- "A2A messages from fixtures" --> R
+  E["baqueano-evals"] -- "A2A messages from fixtures" --> R
 ```
 
 **Module ↔ runtime: A2A.** Modules talk to agents over [A2A (Agent2Agent)](https://a2a-protocol.org/), a Linux Foundation protocol. The target is **v1.0**, and **v0.3** is accepted as a compatibility profile because several frameworks still ship v0.3 servers. A2A is task-oriented, which fits a pipeline step:
@@ -105,7 +105,7 @@ It is not the module contract. A runner plugin that forwards the primitive to an
 | `baqueano-lineage`: `view`, `provenance`, CLI contract suite, S3 integration test | In progress |
 | `baqueano-replay`: record, replay, passthrough; chat completions, Responses and Messages SSE; Docker image; offline Nextflow test | Implemented, in review |
 | `baqueano-mcp` | Planned (v0.1) |
-| A2A module contract, `baqueano-runtime`, `RUN_METHODS`, `QC_REVIEW`, `nf-evals` | Planned (v0.2) |
+| A2A module contract, `baqueano-runtime`, `RUN_METHODS`, `QC_REVIEW`, `baqueano-evals` | Planned (v0.2) |
 | Compute contract and AWS modules | Planned (v0.4) |
 
 See [ROADMAP.md](../ROADMAP.md) for milestones and acceptance criteria.
