@@ -43,7 +43,7 @@ Deliverables:
 - No cassette contains an `Authorization` header or an API key (enforced by a test).
 - Every MCP tool has a test that calls it through the MCP protocol against the fixtures, and `provenance` of a published file reaches the pipeline inputs.
 - The demo runs from a clean checkout with Docker only, no API keys, in under 5 minutes.
-- `cargo package` succeeds for the three crates, and a `v*` tag publishes crates and images.
+- `cargo package` succeeds for every publishable crate, and a `v*` tag publishes crates and images.
 
 ## v0.2: Agents & evals
 
@@ -53,7 +53,7 @@ Deliverables:
 
 - [x] Module contract: `meta.yml` plus JSON Schemas for input and output; the A2A image contract (serve on `127.0.0.1:${A2A_PORT}`, declare one skill with a JSON data part in and a JSON artifact out, read `OPENAI_BASE_URL`, spawn `baqueano-mcp` over stdio); `params.agent_url` to call a remote A2A agent instead.
 - [ ] `baqueano-runtime`: the reference runtime image, built on Rig with `rig-rmcp` for MCP tools and `rig-a2a` for serving. It serves A2A v1.0 at the root and v0.3 at `/v03`.
-- [ ] A small A2A client for module scripts that negotiates v1.0 or v0.3 from the agent card.
+- [x] A small A2A client for module scripts that negotiates v1.0 or v0.3 from the agent card.
 - [ ] `RUN_METHODS`: writes a methods section from lineage, with a deterministic check that every cited tool and version exists in the run.
 - [ ] `QC_REVIEW`: reviews MultiQC output against a labelled case set of at least 30 cases.
 - [ ] Interop example: the same module served by a Strands Agents image.
