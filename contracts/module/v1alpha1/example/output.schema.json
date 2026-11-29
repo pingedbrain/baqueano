@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/pingedbrain/baqueano/main/contracts/module/v1alpha1/example/output.schema.json",
+  "title": "example module output",
+  "type": "object",
+  "required": ["result"],
+  "properties": {
+    "sample": {"type": "string"},
+    "result": {"type": "string", "minLength": 1}
+  }
+}

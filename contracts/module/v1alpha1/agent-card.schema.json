@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/pingedbrain/baqueano/main/contracts/module/v1alpha1/agent-card.schema.json",
+  "title": "baqueano agent card skills (v1alpha1)",
+  "description": "Constrains only skills. Other card fields are left open so A2A v1.0 and v0.3 cards both pass.",
+  "type": "object",
+  "required": ["skills"],
+  "properties": {
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["inputModes", "outputModes"],
+        "properties": {
+          "inputModes": {"$ref": "#/$defs/jsonMode"},
+          "outputModes": {"$ref": "#/$defs/jsonMode"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "jsonMode": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"const": "application/json"}
+    }
+  }
+}

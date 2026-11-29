@@ -1,0 +1,15 @@
+change: module-contract
+artifact_store: openspec
+mode: auto
+phases:
+  explore: skipped
+  proposal: done
+  spec: done
+  design: done
+  tasks: done
+  apply: done
+  verify: done
+  archive: done
+depends_on: []
+updated: 2026-11-28
+next: none

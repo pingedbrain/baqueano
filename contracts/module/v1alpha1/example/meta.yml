@@ -1,0 +1,19 @@
+name: example
+description: Static skeleton of a baqueano agent module. Not runnable.
+keywords:
+  - baqueano
+  - agent
+  - skeleton
+authors:
+  - baqueano
+output:
+  - result:
+      - "*.json":
+          type: file
+          description: Output JSON, validated against output.schema.json
+          pattern: "*.json"
+tools:
+  - baqueano:
+      description: Example agent module skeleton for the module contract
+      homepage: https://github.com/pingedbrain/baqueano
+license: Apache-2.0
