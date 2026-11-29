@@ -1,0 +1,20 @@
+---
+change: a2a-client
+artifact_store: openspec
+mode: auto
+phases:
+  explore: done
+  proposal: done
+  spec: done
+  design: done
+  tasks: done
+  apply: done
+  verify: done
+  archive: done
+depends_on:
+  - module-contract   # CLI fixed by docs/module-contract.md
+  - release-pipeline  # crate ships with the next v* tag
+rollout:
+  - "maintainer: first crates.io publish of baqueano-a2a needs a bootstrap token, then add a trusted publisher"
+updated: 2026-11-29
+next: none

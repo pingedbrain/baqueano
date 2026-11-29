@@ -81,7 +81,7 @@ A module's container image MUST provide:
   baqueano-a2a send --agent URL --input FILE --output FILE [--timeout SECS=60]
   ```
 
-  The client polls `URL/.well-known/agent-card.json` until it returns HTTP 200. Any failure exits non-zero.
+  The client polls `URL/.well-known/agent-card.json` until it returns HTTP 200. Any failure exits non-zero. A direct message reply whose data part is a JSON object is accepted as the output; a reply without one exits non-zero.
 
 A `main.nf` MUST reference `A2A_PORT`. It MUST read the agent URL from `task.ext.agent_url`, and it MUST NOT read `params` directly:
 

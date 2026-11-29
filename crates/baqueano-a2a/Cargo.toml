@@ -1,0 +1,33 @@
+[package]
+name = "baqueano-a2a"
+version = "0.1.0"
+description = "Minimal A2A client (JSON-RPC, protocol v1.0 and v0.3) for baqueano Nextflow agent modules."
+readme = "README.md"
+keywords = ["a2a", "agents", "nextflow", "json-rpc", "cli"]
+categories = ["command-line-utilities", "network-programming"]
+# Ship the library and the command, not the test suite.
+include = ["/src", "/README.md"]
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "baqueano-a2a"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["time"] }
+
+[dev-dependencies]
+axum.workspace = true
+tokio = { workspace = true, features = ["time"] }
+
+[lints]
+workspace = true
